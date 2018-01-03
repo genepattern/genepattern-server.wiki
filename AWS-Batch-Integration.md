@@ -1,5 +1,3 @@
-Documentation for AWS Batch integration.
-
 # GenePattern on AWS infrastructure
 GenePattern on AWS is designed to make cloud computing effortless for bioinformatics developers. Analysis jobs run in Docker containers on Amazon's compute and data storage resources. The entire GenePattern ecosystem is fully supported on the AWS cloud infrastructure.
 
