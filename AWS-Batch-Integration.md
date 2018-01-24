@@ -9,10 +9,6 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 ### Docker
 "A container image is a lightweight, stand-alone, executable package of a piece of software that includes everything needed to run it: code, runtime, system tools, system libraries, settings. ... containerized software will always run the same, regardless of the environment."
 
-### GenePattern Server integration
-
-### Configuration parameters
-
 ### HOWTO: configure a module for AWS Batch integration
   1. declare runtime environment (e.g. python/3.6)
   1. create or select a container (e.g. genepattern/docker-python36)
