@@ -29,7 +29,8 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 Example module: txt2odf
 ```
   commandLine=<python_3.6> ...
-  environment: python/3.6
+  # this is just for reference
+  #    environment: python/3.6
   # this is just for reference
   #    docker image: genepattern/docker-python36
   job definition name: Python36_Generic
@@ -68,3 +69,6 @@ module.properties:
 ### Known Issues:
 * version management has not yet been implemented fully for the Docker containers
 * would like to make it easier to specify a particular version or range of versions by module name in the config_custom.yaml file
+* don't make things too complicated wrt the executor.props
+* we are not presently backing up the json representations of the aws batch job definitions
+* next step: we need to use versioned environments; so that we can pin a specific known good to a specific 'production' release of a module
