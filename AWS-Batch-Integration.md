@@ -9,6 +9,11 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 ### Docker
 "A container image is a lightweight, stand-alone, executable package of a piece of software that includes everything needed to run it: code, runtime, system tools, system libraries, settings. ... containerized software will always run the same, regardless of the environment."
 
+### Links
+* AWS Batch console, https://console.aws.amazon.com/batch/
+* AWS Batch job definitions, https://console.aws.amazon.com/batch/home#/job-definitions
+* DockerHub URL, https://hub.docker.com/r/genepattern/
+
 ### HOWTO: configure a module for AWS Batch integration
   1. declare runtime environment (e.g. python/3.6)
   1. create or select a container (e.g. genepattern/docker-python36)
@@ -16,12 +21,6 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
   1. create or select an 'executor.properties' entry in the config file
   1. associate a module (by name or full lsid) with an executor.props entry in the config file
 
-### Links
-* AWS Batch console, https://console.aws.amazon.com/batch/
-* AWS Batch job definitions, https://console.aws.amazon.com/batch/home#/job-definitions
-* DockerHub URL, https://hub.docker.com/r/genepattern/
-
-### Configuration
 Edit the config_custom.yaml to associate a module (by name or lsid or lsid:version) to a particular docker image. Example module: txt2odf
 
 |        |        |
