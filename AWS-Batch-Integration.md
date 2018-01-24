@@ -25,16 +25,16 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 * AWS Batch job definitions, https://console.aws.amazon.com/batch/home#/job-definitions
 * DockerHub URL, https://hub.docker.com/r/genepattern/
 
-* config_custom.yaml example
-Example module: txt2odf
-```
-  commandLine=<python_3.6> ...
-  # this is just for reference
-  #    environment: python/3.6
-  # this is just for reference
-  #    docker image: genepattern/docker-python36
-  job definition name: Python36_Generic
-```
+### Configuration
+Edit the config_custom.yaml to associate a module (by name or lsid or lsid:version) to a particular docker image. Example module: txt2odf
+
+|        |        |
+| ------: | ------ |
+| name | txt2odf |
+| commandLine | <python_3.6> ... |
+| runtime environment | python/3.6 |
+| docker image | genepattern/docker-python36 |
+| job definition | Python36_Generic |
 
 Create or select an 'executor.properties' entry in the config file
 ```
