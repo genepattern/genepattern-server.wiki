@@ -30,7 +30,8 @@ Example module: txt2odf
 ```
   commandLine=<python_3.6> ...
   environment: python/3.6
-  docker image: genepattern/docker-python36
+  # this is just for reference
+  #    docker image: genepattern/docker-python36
   job definition name: Python36_Generic
 ```
 
@@ -55,6 +56,15 @@ module.properties:
         executor.props: "python/3.6"
     ...
 ```
+
+Alternatively, you can directly associate a module with a job definition, e.g.
+```
+module.properties:
+    ...
+    "txt2odf":
+        job definition name: Python36_Generic
+    ...
+```
 ### Known Issues:
 * version management has not yet been implemented fully for the Docker containers
-* testing - delete me if you need to
+* would like to make it easier to specify a particular version or range of versions by module name in the config_custom.yaml file
