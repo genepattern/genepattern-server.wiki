@@ -14,22 +14,16 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 ### Configuration parameters
 
 ### HOWTO: configure a module for AWS Batch integration
-Workflow:
-  * declare runtime environment (e.g. python/3.6)
-  * create or select a container (e.g. genepattern/docker-python36)
-  * create or select an aws batch job definition (e.g. Python36_Generic)
-  * create or select an 'executor.properties' entry in the config file
-  * associate a module (by name or full lsid) with an executor.props entry in the config file
+  1. declare runtime environment (e.g. python/3.6)
+  1. create or select a container (e.g. genepattern/docker-python36)
+  1. create or select an aws batch job definition (e.g. Python36_Generic)
+  1. create or select an 'executor.properties' entry in the config file
+  1. associate a module (by name or full lsid) with an executor.props entry in the config file
 
-
-Links:
-
-* AWS console
-  https://console.aws.amazon.com/batch/
-  https://console.aws.amazon.com/batch/home#/job-definitions
-
-* DockerHub URL
-  https://hub.docker.com/r/genepattern/
+### Links
+* AWS Batch console, https://console.aws.amazon.com/batch/
+* AWS Batch job definitions, https://console.aws.amazon.com/batch/home#/job-definitions
+* DockerHub URL, https://hub.docker.com/r/genepattern/
 
 * config_custom.yaml example
 Example module: txt2odf
