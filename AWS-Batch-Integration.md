@@ -14,6 +14,48 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 * AWS Batch job definitions, https://console.aws.amazon.com/batch/home#/job-definitions
 * DockerHub URL, https://hub.docker.com/r/genepattern/
 
+### HOWTO: configure AWS S3 storage
+The GenePattern Server uses an S3 bucket for intermediate data storage. Data files are copied into s3 before aws batch job submission. They are copied from S3 into the docker container before running the module command line. When the command completes, output files are copied from the docker container into S3. Finally, they are copied from S3 to the GenePattern Server head node.
+
+AWS S3 template:
+```
+        aws s3 sync <LocalPath> <S3Uri> [--exclude <exclude_pattern>] [--include <include_pattern>] [<aws-profile>]
+```
+GenePattern wrapper template:
+```
+        # Upload directory
+        aws s3 sync <localPath> s3://<gp-s3-prefix><localPath>
+        # Upload file
+        aws s3 sync <localFile.parentDir> <s3_bucket>/<localFile.parentDir> \
+            --exclude "*" \
+            --include "<localFile.name>" \
+            [--profile <aws_profile>]
+
+ *   
+ * Copy file
+     * Example:
+     *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
+
+ * 
+ * Example command,
+ *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
+ *   
+ * See:
+ *   https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html
+ *   https://docs.aws.amazon.com/cli/latest/reference/s3/index.html#path-argument-type
+ *   https://docs.aws.amazon.com/cli/latest/reference/s3/index.html
+ *   https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html
+```
+
+
+| name | description |
+| ------ | ------ |
+| aws-s3- | txt2odf |
+| commandLine | <python_3.6> ... |
+| runtime environment | python/3.6 |
+| docker image | genepattern/docker-python36 |
+| job definition | Python36_Generic |
+
 ### HOWTO: configure a module for AWS Batch integration
   1. declare runtime environment (e.g. python/3.6)
   1. create or select a container (e.g. genepattern/docker-python36)
