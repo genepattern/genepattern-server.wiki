@@ -63,7 +63,7 @@ Alternatively, you can directly associate a module with a job definition, e.g.
 module.properties:
     ...
     "txt2odf":
-        job definition name: Python36_Generic
+        aws-batch-job-definition-name: "Python36_Generic"
     ...
 ```
 ### Known Issues:
