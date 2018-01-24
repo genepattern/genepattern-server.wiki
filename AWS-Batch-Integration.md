@@ -55,3 +55,5 @@ module.properties:
         executor.props: "python/3.6"
     ...
 ```
+##Known Issues:
+- version management has not yet been implemented fully for the Docker containers
