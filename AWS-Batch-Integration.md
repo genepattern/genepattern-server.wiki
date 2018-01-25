@@ -18,8 +18,12 @@ The GenePattern Server uses an S3 bucket for intermediate data storage. Data fil
 
 AWS S3 template:
 ```
-aws s3 sync <LocalPath> <S3Uri> [--exclude <exclude_pattern>] [--include <include_pattern>] [<aws-profile>]
+aws s3 sync <LocalPath> <S3Uri> \
+  [--exclude <exclude_pattern>] [--include <include_pattern>] [<aws-profile>]
 ```
+See the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/s3/index.html#path-argument-type) for detailed description of the S3Uri and LocalPath arguments.
+> S3Uri: represents the location of a S3 object, prefix, or bucket. This must be written in the form s3://mybucket/mykey where mybucket is the specified S3 bucket, mykey is the specified S3 key. The path argument must begin with s3:// in order to denote that the path argument refers to a S3 object. Note that prefixes are separated by forward slashes. For example, if the S3 object myobject had the prefix myprefix, the S3 key would be myprefix/myobject, and if the object was in the bucket mybucket, the S3Uri would be s3://mybucket/myprefix/myobject.
+
 GenePattern wrapper template:
 ```
 # Upload directory
@@ -33,6 +37,8 @@ aws s3 sync <localFile.parentDir> <s3_bucket>/<localFile.parentDir> \
      * Example:
      *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
 
+Where,
+  gp-s3-prefix <== s3://
  * 
  * Example command,
  *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
