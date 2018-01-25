@@ -16,6 +16,11 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 ### HOWTO: configure AWS S3 storage
 The GenePattern Server uses an S3 bucket for intermediate data storage. Data files are copied into s3 before aws batch job submission. They are copied from S3 into the docker container before running the module command line. When the command completes, output files are copied from the docker container into S3. Finally, they are copied from S3 to the GenePattern Server head node.
 
+The **aws-s3-root** configuration parameter determines the path of the s3 files. This root prefix is applied uniformly to all local file paths on the GenePattern head node. Files are copied into s3 according to this template:
+
+* aws-s3-root=s3://<s3-bucket>[/<s3-prefix>]
+* S3Uri=<aws-s3-root><fq-file-path>
+
 AWS S3 template:
 ```
 aws s3 sync <LocalPath> <S3Uri> \
@@ -27,30 +32,24 @@ See the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/refer
 GenePattern wrapper template:
 ```
 # Upload directory
-aws s3 sync <localPath> s3://<gp-s3-prefix><localPath>
-# Upload file
-aws s3 sync <localFile.parentDir> <s3_bucket>/<localFile.parentDir> \
-    --exclude "*" \
-    --include "<localFile.name>" \
+#   set localPath to the fully qualified path to the directory
+aws s3 sync <localPath> <aws-s3-root><localPath> \
     [--profile <aws_profile>]
-
-     * Example:
-     *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
-
-Where,
-  gp-s3-prefix <== s3://
- * 
- * Example command,
- *   aws s3 sync `pwd` s3://gpbeta`pwd` --exclude "*" --include "test.txt" --profile genepattern
- *   
+# Upload file
+#   set localPath to the fully qualified path to the parent directory of
+#   the file to upload
+aws s3 sync <localPath> <aws-s3-root><localPath> \
+    --exclude "*" \
+    --include "<filename>" \
+    [--profile <aws_profile>]
 ```
 
 #### Configuration parameters
 
 | name | description |
 | ------ | ------ |
-| aws-s3-root | |
-| |  |
+| aws-s3-root | the root prefix to apply uniformly to all local file paths on the GenePattern head node |
+|             | Example config, ```aws-s3-root: s3://gpbeta``` |
 
 #### S3 Links
 * https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html
