@@ -18,8 +18,8 @@ The GenePattern Server uses an S3 bucket for intermediate data storage. Data fil
 
 The **aws-s3-root** configuration parameter determines the path of the s3 files. This root prefix is applied uniformly to all local file paths on the GenePattern head node. Files are copied into s3 according to this template:
 
-* aws-s3-root=s3://<s3-bucket>[/<s3-prefix>]
-* S3Uri=<aws-s3-root><fq-file-path>
+* ```aws-s3-root=s3://<s3-bucket>[/<s3-prefix>]```
+* ```S3Uri=<aws-s3-root><fq-file-path>```
 
 AWS S3 template:
 ```
