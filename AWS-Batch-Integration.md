@@ -58,6 +58,11 @@ aws s3 sync <localPath> <aws-s3-root><localPath> \
 * https://docs.aws.amazon.com/cli/latest/reference/s3/sync.html
 
 
+### HOWTO: configure a module for Singularity (for example Carbonate on GP@IU)
+  1. starting with a module which is already working in Docker on AWS Batch (e.g NMFConsensus_v5)
+  1. determine which container to use (e.g. genepattern/docker-r-2-5)
+  1. download or select
+
 ### HOWTO: configure a module for AWS Batch integration
   1. declare runtime environment (e.g. python/3.6)
   1. create or select a container (e.g. genepattern/docker-python36)
