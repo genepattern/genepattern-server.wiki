@@ -9,12 +9,12 @@ Also, while Docker has some security issues that prevent it from being used in s
 
 ## Some vocabulary
 
-Compute Environment - The set of things (OS, libraries, code) that a module requires to be in place for its execution.
-Container - A lightweight Virtual machine with software packages and libraries installed.
-Container System - Software that runs containers such as Docker, Singularity, AWS Batch.
-Docker - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
-Library - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
-Singularity - A Container system that runs Docker containers in a secure way.
+* Compute Environment - The set of things (OS, libraries, code) that a module requires to be in place for its execution.
+* Container - A lightweight Virtual machine with software packages and libraries installed.
+* Container System - Software that runs containers such as Docker, Singularity, AWS Batch.
+* Docker - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
+* Library - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
+* Singularity - A Container system that runs Docker containers in a secure way.
 
 ## The Big Picture
 
