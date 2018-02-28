@@ -6,7 +6,7 @@ GenePattern on AWS is designed to make cloud computing effortless for bioinforma
 AWS Batch is Amazon's system for running hundreds of thousands of compute jobs on EC2 or Spot Instances without third-party or open source batch processing solutions. It is integrated with AWS data stores such as S3 and DynamoDB. Each job is run in a Docker image on AWS compute infrastructure.
 
 #### Docker
-"A container image is a lightweight, stand-alone, executable package of a piece of software that includes everything needed to run it: code, runtime, system tools, system libraries, settings. ... containerized software will always run the same, regardless of the environment."
+"A container image is a lightweight, stand-alone, executable package of a piece of software that includes everything needed to run it: OS, code, runtime, system tools, system libraries, settings. ... containerized software will always run the same, regardless of the environment."
 
 #### Links
 * AWS Batch console, https://console.aws.amazon.com/batch/
@@ -14,7 +14,9 @@ AWS Batch is Amazon's system for running hundreds of thousands of compute jobs o
 * DockerHub URL, https://hub.docker.com/r/genepattern/
 
 ### HOWTO: configure AWS S3 storage
-The GenePattern Server uses an S3 bucket for intermediate data storage. Data files are copied into s3 before aws batch job submission. They are copied from S3 into the docker container before running the module command line. When the command completes, output files are copied from the docker container into S3. Finally, they are copied from S3 to the GenePattern Server head node.
+The GenePattern Server uses an S3 bucket for intermediate data storage. Data files are copied into s3 before aws batch job submission. They are copied from S3 into the docker container before running the module command line. When the command completes, output files are copied from the docker container into S3 as are libraries installed in the course of the job run. Finally, they are copied from S3 to the GenePattern Server head node.
+
+Copies to/from S3 are done using the AWS CLI (Command Line Interface) 'sync' command.  This uses checksums/digests to only copy files that are different so when the contents of a directory are unchanged, the cost is minimal.  Also, since all copying is done within the AWS data center, copy operations are very fast.  Initial benchmarking saw average speeds of ~45 GB/second with peak speeds up to 100 GB/s on occasion.   
 
 The **aws-s3-root** configuration parameter determines the path of the s3 files. This root prefix is applied uniformly to all local file paths on the GenePattern head node. Files are copied into s3 according to this template:
 
