@@ -29,22 +29,48 @@ The implication is that we need to pass the module's <tasklib> directory and an 
 We'll come back to things that need to [happen/be built] for the following scenario to happen, but the following are some of (in that we may add others later) our desired end goals  for the conversion of GenePattern to dockerized modules...
  
 We want to support the following three deployment architectures;
-1. GenePattern running on a Macbook pro.  Modules run via containers on Docker on the same machine. Local file system mounted to containers.
-2. GenePattern running on a shared server.  Modules run via containers on Singularity, dispatched to compute nodes. NFS drive mounted to containers.
-3. GenePattern running on a AWS server.  Modules run via AWS Batch job submissions, dispatched to AWS Batch managed compute clusters. Files staged to/from container (on compute nodes) via AWS S3.
+1. local Mac GP server + docker
+2. shared server + singularity
+3. GenePattern on AWS + AWS batch.
 
 Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
 
-### Common functionality - Different Implementations
-For the containerized modules to be able to run there are a few things they must do, but must do differently on each deployment architecture;
+## Common functionality - Different Implementations
+For the containerized modules to be able to run there are a few things they must do, but must do differently on each deployment architecture.  Implications for these varied implementations will be discussed below
 
 a. Transfer  files
 * input/output
 * module code (<tasklib> contents)
 * module libraries
+
 b. Launch jobs
 c. Check Job Status
 d. Retrieve outputs on the GenePattern server
 
+### Local Mac
+GenePattern is running on a Macbook pro.  Modules run via containers on Docker on the same machine. Local file system mounted to containers.
+a. Mount local file systems to the container (jobResults, tasklib, library path or just once for the server root directory)
+b. docker run -v localpath:localpath <module command line>
+c. Job runs synchronously
+d. noop since jobResults is where the files were written
 
- 
+### Shared GenePattern server
+GenePattern running on a shared server.  Modules run via containers on Singularity, dispatched to compute nodes. NFS drive mounted to containers.
+a. Install GP server on an NFS disk. Mount nfs root directory to GP Server and compute nodes. Mount this file system to the container
+b. <TBD>
+c. <TBD>
+d.  noop since jobResults on nfs is where the files were written
+
+### GenePattern on AWS + Batch
+GenePattern running on a AWS server.  Modules run via AWS Batch job submissions, dispatched to AWS Batch managed compute clusters. Files staged to/from container (on compute nodes) via AWS S3. 
+a. GP server does an "aws s3 sync path/to/jobdir s3://somebucket/path/to/jobdir
+b. "aws batch submit-job ..."
+c. "aws batch describe-jobs ..."
+d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir "
+
+Unlike the first 2 deployment architectures, we need something more between steps B and C to bring the files from S3 into the container 
+
+
+
+
+
