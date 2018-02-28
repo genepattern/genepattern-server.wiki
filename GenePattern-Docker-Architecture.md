@@ -35,3 +35,16 @@ We want to support the following three deployment architectures;
 
 Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
 
+### Common functionality - Different Implementations
+For the containerized modules to be able to run there are a few things they must do, but must do differently on each deployment architecture;
+
+a. Transfer  files
+* input/output
+* module code (<tasklib> contents)
+* module libraries
+b. Launch jobs
+c. Check Job Status
+d. Retrieve outputs on the GenePattern server
+
+
+ 
