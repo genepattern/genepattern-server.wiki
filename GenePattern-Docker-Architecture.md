@@ -18,14 +18,20 @@ Finally another aspect that will be referenced below is that in the current Gene
 * Library - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
 * Singularity - A Container system that runs Docker containers in a secure way.
 
-## The Big Picture
+## An optimization
+
+Since we have many (250+) modules that use a much smaller number of compute environments (~25), as a boot-strapping optimization, we will allow a limited amount of container re-use between modules.  So instead of initially making a seperate container for each of the 100 modules using Java 7, we will make a single Java 7 container and pass in the module-specific code at runtime.  Ideally we would have a seperate unique container for each with the module code inside it (and a new version for each module version) but that is too much work to start.  We will however try to make module-specific containers for any new modules in the future.
+
+The implication is that we need to pass the module's <tasklib> directory and an <R_Library> or <python_library> directory as well as the module input files.  
+
+## The Desired end point(s)
 
 We'll come back to things that need to [happen/be built] for the following scenario to happen, but the following are some of (in that we may add others later) our desired end goals  for the conversion of GenePattern to dockerized modules...
  
 We want to support the following three deployment architectures;
-1. server running on a Macbook pro.  Modules run via containers on Docker.
-2. server running on a shared server.  Modules run via containers on Singularity.
-3. server running on a AWS server.  Modules run via AWS Batch job submissions.
+1. GenePattern running on a Macbook pro.  Modules run via containers on Docker on the same machine. Local file system mounted to containers.
+2. GenePattern running on a shared server.  Modules run via containers on Singularity, dispatched to compute nodes. NFS drive mounted to containers.
+3. GenePattern running on a AWS server.  Modules run via AWS Batch job submissions, dispatched to AWS Batch managed compute clusters. Files staged to/from container (on compute nodes) via AWS S3.
 
-
+Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
 
