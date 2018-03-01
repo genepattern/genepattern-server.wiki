@@ -11,12 +11,12 @@ Finally another aspect that will be referenced below is that in the current Gene
 
 ## Some vocabulary
 
-* Compute Environment - The set of things (OS, libraries, code) that a module requires to be in place for its execution.
-* Container - A lightweight Virtual machine with software packages and libraries installed.
-* Container System - Software that runs containers such as Docker, Singularity, AWS Batch.
-* Docker - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
-* Library - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
-* Singularity - A Container system that runs Docker containers in a secure way.
+* **Compute Environment** - The set of things (OS, libraries, code) that a module requires to be in place for its execution.
+* **Container** - A lightweight Virtual machine with software packages and libraries installed.
+* **Container System** - Software that runs containers such as Docker, Singularity, AWS Batch.
+* **Docker** - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
+* **Library** - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
+* **Singularity** - A Container system that runs Docker containers in a secure way.
 
 ## An optimization
 
@@ -51,6 +51,7 @@ d. Retrieve outputs on the GenePattern server
 
 ### Local Mac
 GenePattern is running on a Macbook pro.  Modules run via containers on Docker on the same machine. Local file system mounted to containers.
+
 a. Mount local file systems to the container (jobResults, tasklib, library path or just once for the server root directory)
 
 b. docker run -v localpath:localpath <module command line>
@@ -61,6 +62,7 @@ d. noop since jobResults is where the files were written
 
 ### Shared GenePattern server
 GenePattern running on a shared server.  Modules run via containers on Singularity, dispatched to compute nodes. NFS drive mounted to containers.
+
 a. Install GP server on an NFS disk. Mount nfs root directory to GP Server and compute nodes. Mount this file system to the container
 
 b. <TBD>
@@ -71,6 +73,7 @@ d.  noop since jobResults on nfs is where the files were written
 
 ### GenePattern on AWS + Batch
 GenePattern running on a AWS server.  Modules run via AWS Batch job submissions, dispatched to AWS Batch managed compute clusters. Files staged to/from container (on compute nodes) via AWS S3. 
+
 a. GP server does an "aws s3 sync path/to/jobdir s3://somebucket/path/to/jobdir
 
 b. "aws batch submit-job ..."
