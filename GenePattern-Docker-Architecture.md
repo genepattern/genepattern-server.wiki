@@ -44,28 +44,39 @@ a. Transfer  files
 * module libraries
 
 b. Launch jobs
+
 c. Check Job Status
+
 d. Retrieve outputs on the GenePattern server
 
 ### Local Mac
 GenePattern is running on a Macbook pro.  Modules run via containers on Docker on the same machine. Local file system mounted to containers.
 a. Mount local file systems to the container (jobResults, tasklib, library path or just once for the server root directory)
+
 b. docker run -v localpath:localpath <module command line>
+
 c. Job runs synchronously
+
 d. noop since jobResults is where the files were written
 
 ### Shared GenePattern server
 GenePattern running on a shared server.  Modules run via containers on Singularity, dispatched to compute nodes. NFS drive mounted to containers.
 a. Install GP server on an NFS disk. Mount nfs root directory to GP Server and compute nodes. Mount this file system to the container
+
 b. <TBD>
+
 c. <TBD>
+
 d.  noop since jobResults on nfs is where the files were written
 
 ### GenePattern on AWS + Batch
 GenePattern running on a AWS server.  Modules run via AWS Batch job submissions, dispatched to AWS Batch managed compute clusters. Files staged to/from container (on compute nodes) via AWS S3. 
 a. GP server does an "aws s3 sync path/to/jobdir s3://somebucket/path/to/jobdir
+
 b. "aws batch submit-job ..."
+
 c. "aws batch describe-jobs ..."
+
 d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir "
 
 Unlike the first 2 deployment architectures, we need something more between steps B and C to bring the files from S3 into the container 
