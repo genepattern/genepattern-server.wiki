@@ -65,9 +65,9 @@ GenePattern running on a shared server.  Modules run via containers on Singulari
 
 a. Install GP server on an NFS disk. Mount nfs root directory to GP Server and compute nodes. Mount this file system to the container
 
-b. <TBD>
+b. TBD
 
-c. <TBD>
+c. TBD
 
 d.  noop since jobResults on nfs is where the files were written
 
