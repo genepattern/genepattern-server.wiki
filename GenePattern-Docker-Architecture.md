@@ -28,10 +28,11 @@ The implication is that we need to pass the module's <tasklib> directory and an 
 
 We'll come back to things that need to [happen/be built] for the following scenario to happen, but the following are some of (in that we may add others later) our desired end goals  for the conversion of GenePattern to dockerized modules...
  
-We want to support the following three deployment architectures;
+We want to support the following deployment architectures;
 1. local Mac GP server + docker
 2. shared server + singularity
 3. GenePattern on AWS + AWS batch.
+4. (stretch goal) GenePattern modules called directly from a GPNB (no GenePattern server)
 
 Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
 
@@ -82,9 +83,47 @@ c. "aws batch describe-jobs ..."
 
 d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir "
 
-Unlike the first 2 deployment architectures, we need something more between steps B and C to bring the files from S3 into the container 
+Unlike the first 2 deployment architectures, we need something more between steps B and C to bring the files from S3 into the container.  Currently this is handled by the scripts stored in the "container_scripts directory of https://github.com/genepattern/docker-aws-common-scripts.  The key script (runS3OnBatch.sh) is the entry point for running a module inside a container.  It is run inside of a container with the following parameters
+1. TASKLIB
+2. INPUT_FILES_DIR
+3. S3_ROOT
+4. WORKING_DIR
+5. EXECUTABLE
+6. Optionally GP_METADATA_DIR is provided via an environment variable
 
 
+This script does the following; First it syncs the TASKLIB, INPUT_FILES_DIR and GP_METADATA_DIR from the defined S3 bucket to the identical paths within the container.  This should result in the module code and inputs being copied into the container.  Next it runs the EXECUTABLE.  This should be a script containing the module's command line.  Finally it syncs the local TASKLIB and WORKING_DIR back to S3 so that the GenePattern server can access any generated output files (and any changes to TASKLIB which some modules make)
+
+In some cases, containers have additional directories that need to be synch'd.  For things common to a container, the script looks for files called 
+   /usr/local/bin/runS3Batch_prerun_custom.sh 
+   /usr/local/bin/runS3Batch_postrun_custom.sh
+And runs them before/after the EXECUTABLE to do additional setup.  This is commonly used to sync additional R Libraries in from S3.  If customization is required for a module different from that of the container, the current implementation does this via additional commands in the $EXECUTABLE.  It is not yet clear if this should be abstracted out to a more explicit separation as yet.
+
+### (stretch goal) GenePattern modules called directly from a GPNB (no GenePattern server)
+
+GenePattern Notebook calls modules directly, executes them via direct Docker calls.  This could involve dispatching them to docker running on a local laptop, or in the case of the GPNB Repository/Server, calling the same docker swarm used to run the GPNB kernels and have it run the module in a docker container.  The idea here is to investigate the eventual transition to a serverless GenePattern, but also to reduce data transfer by moving the execution (module) closer to the data (in a GPNB or GPNB server).
+
+a. GPNB server creates a job dir inside its container.  Data files are either linked into there or a script is written there that the container will execute to gather input data.  GPNB then does an "aws s3 sync path/to/jobdir s3://somebucket/path/to/jobdir.  
+
+b. GPNB calls "docker run ..." or "AWS batch submit".  Note that if we are using the GPNB on AWS, we can use the same script as the batch deployment architecture (runS3OnBatch.sh) to retrieve data etc from S3 whether we use Batch or not.
+
+c. GPNB either waits for synchronous execution to complete or makes local docker calls to check status
+
+d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir " to get result files which the container writes to the S3 bucket.
+
+This deployment type has not yet been prototyped.
+
+##Further Development
+
+As noted above, the containers we develop are built with the https://github.com/genepattern/docker-aws-common-scripts contents and the AWS CLI installed.  This works for AWS and S3 but would require additional scripts and new container releases if we wanted to use a different cloud storage provider (e.g. Google or Microsoft).
+
+One option might be to simply ensure the containers all include wget or curl.  Then a generic entrypoint could be passed the URL to the data retrieval scripts which is retrieved and run.  Different scripts could be used for different data sources. The downside to this approach is that the execution environment within the container would start becoming more dynamic and variable, and thus there is a higher QA burden and higher chances for failing at reproducibility. Also, mechanisms for passing authentication tokens may be needed (AWS does this by passing roles to the containers it launches). On the obverse, it is relatively straightforward.
+
+A second option would be to simply create additional container entry point scripts (similar to https://github.com/genepattern/docker-aws-common-scripts/blob/master/container_scripts/runS3OnBatch.sh) for each different execution environment.  The downside of this is the need to re-release every container (and possibly every module) when the scripts are added or changed.  This is the down side of a static (vs dynamic) approach.
+
+A third option that should be investigated first seems to have the potential for a reasonable compromise.  If we were to create wrapper containers that contain the (static) machinery for data transfer only, and also docker itself. Then execution would consist of running the transfer container which would do the transfer.  The transfer container would then run the module container itself.  When the module completes the transfer container would write results back.  In addition to letting the 'transfer' containers be static (and thus testable and repeatable) it would obviate the need for module containers to have any GenePattern or AWS specific contents at all.  The selection and configuration of the 'wrapper containers' would be up to the process calling the module (ie an individual GenePattern server or a GPNB Jupyter).  
+
+It is possible that this same idea could be accomplished using "Docker Compose" or Docker "data volumes" but this is not clear yet to this author.
 
 
 
