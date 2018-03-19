@@ -115,7 +115,7 @@ d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir " to get result f
 
 This deployment type has not yet been prototyped.
 
-##Further Development
+## Further Development
 
 As noted above, the containers we develop are built with the https://github.com/genepattern/docker-aws-common-scripts contents and the AWS CLI installed.  This works for AWS and S3 but would require additional scripts and new container releases if we wanted to use a different cloud storage provider (e.g. Google or Microsoft).
 
