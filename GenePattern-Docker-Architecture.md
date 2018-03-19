@@ -36,6 +36,8 @@ We want to support the following deployment architectures;
 
 Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
 
+In addition we would like, if possible, to allow the use of third-party (ie module author) containers that do not have to be customized for use with GenePattern.  This is fairly simple for the architectures 1,2,4 but is more problematical for #3 (AWS Batch).
+
 ## Common functionality - Different Implementations
 For the containerized modules to be able to run there are a few things they must do, but must do differently on each deployment architecture.  Implications for these varied implementations will be discussed below
 
@@ -121,9 +123,13 @@ One option might be to simply ensure the containers all include wget or curl.  T
 
 A second option would be to simply create additional container entry point scripts (similar to https://github.com/genepattern/docker-aws-common-scripts/blob/master/container_scripts/runS3OnBatch.sh) for each different execution environment.  The downside of this is the need to re-release every container (and possibly every module) when the scripts are added or changed.  This is the down side of a static (vs dynamic) approach.
 
+## A Better Alternative (maybe)
+
 A third option that should be investigated first seems to have the potential for a reasonable compromise.  If we were to create wrapper containers that contain the (static) machinery for data transfer only, and also docker itself. Then execution would consist of running the transfer container which would do the transfer.  The transfer container would then run the module container itself.  When the module completes the transfer container would write results back.  In addition to letting the 'transfer' containers be static (and thus testable and repeatable) it would obviate the need for module containers to have any GenePattern or AWS specific contents at all.  The selection and configuration of the 'wrapper containers' would be up to the process calling the module (ie an individual GenePattern server or a GPNB Jupyter).  
 
 It is possible that this same idea could be accomplished using "Docker Compose" or Docker "data volumes" but this is not clear yet to this author.
+
+Prototyping thus far shows that we can have a docker container on AWS batch launch another container on the same compute node.  Work on demonstrating a module execution in a sub container is underway.
 
 
 
