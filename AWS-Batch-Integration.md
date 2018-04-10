@@ -50,10 +50,8 @@ aws s3 sync <localPath> <aws-s3-root><localPath> \
 
 | name | description |
 | ------ | ------ |
-| aws-s3-root | the root prefix to apply uniformly to all local file paths on the GenePattern head node |
-|             | Example config, ```aws-s3-root: s3://gpbeta``` |
-| job.docker.image | The docker image in which to run the batch job. This corresponds to the IMAGE[:TAG|@DIGEST] option of the [docker run](https://docs.docker.com/engine/reference/run/) command. This property was added to support the AWS Batch integration, but is intended to be used more general for docker enabled GenePattern instances. |
-|             | Example config, ```    job.docker.image: genepattern/docker-java17:0.12``` |
+| aws-s3-root | the root prefix to apply uniformly to all local file paths on the GenePattern head node <br />Example config, ```aws-s3-root: s3://gpbeta``` |
+| job.docker.image | the docker image in which to run the batch job.<br /> This corresponds to the `IMAGE[:TAG\|@DIGEST]` option of the [docker run](https://docs.docker.com/engine/reference/run/) command. This property was added to support the AWS Batch integration, but is intended to be used more general for docker enabled GenePattern instances.<br />Example config, ```    job.docker.image: genepattern/docker-java17:0.12``` |
 
 #### S3 Links
 * https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html
