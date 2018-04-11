@@ -134,7 +134,8 @@ Prototyping thus far shows that we can have a docker container on AWS batch laun
 It has been prototyped in 2 ways, first by using the outer container to do S3 sync's to a local mounted volume on the compute node and then mounting the same local volume to the second module container.  The second approach also did an S3 sync to a local directory, but then started the container in a sleep loop, then using "docker cp" to move data from the local drive into the container, then it executes the module and returns the data to the local drive for synching back to S3.  This second approach is more complicated and will not be the choice for production, but has a benefit in that after the execution of the module, we have a running container that has all libraries loaded  and requires no additional dynamic changes to be complete.  We can then use the outer container to save this container and push a copy into the AWS ECR (prototyped and working) so that we have a completely usable container for the module for later re-use.
 
 ## Docker in docker division of responsibilities
-###GenePattern server/JobRunner
+
+### GenePattern server/JobRunner
    - generate exec.sh script
    - generate lists of directories to send to/from S3
    - sync directories from GP server to S3
