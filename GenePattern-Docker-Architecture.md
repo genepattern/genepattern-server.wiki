@@ -84,7 +84,7 @@ b. "aws batch submit-job ..."
 c. "aws batch describe-jobs ..."
 
 d. "aws s3 sync s3://somebucket/path/to/jobdir  path/to/jobdir "
-
+![](https://datasets.genepattern.org/images/GP_Batch_arch_1.png)
 Unlike the first 2 deployment architectures, we need something more between steps B and C to bring the files from S3 into the container.  Currently this is handled by the scripts stored in the "container_scripts directory of https://github.com/genepattern/docker-aws-common-scripts.  The key script (runS3OnBatch.sh) is the entry point for running a module inside a container.  It is run inside of a container with the following parameters
 1. TASKLIB
 2. INPUT_FILES_DIR
@@ -126,7 +126,7 @@ A second option would be to simply create additional container entry point scrip
 ## Docker-in-Docker wrapper - A Better Alternative (maybe)
 
 A third option that has been investigated seems to have the potential for a reasonable compromise.  If we were to create wrapper containers that contain the (static) machinery for data transfer only, and also docker itself. Then execution would consist of running the transfer container which would do the transfer.  The transfer container would then run the module container itself.  When the module completes the transfer container would write results back.  In addition to letting the 'transfer' containers be static (and thus testable and repeatable) it would obviate the need for module containers to have any GenePattern or AWS specific contents at all.  The selection and configuration of the 'wrapper containers' would be up to the process calling the module (ie an individual GenePattern server or a GPNB Jupyter).  
-
+![](https://datasets.genepattern.org/images/GP_Batch_arch_2png)
 It is possible that this same idea could be accomplished using "Docker Compose" or Docker "data volumes" but this is not clear yet to this author.
 
 Prototyping thus far shows that we can have a docker container on AWS batch launch another container on the same compute node.  To run a module it requires some modifications to the current GP->AWS interface to allow it to function effectively.  
