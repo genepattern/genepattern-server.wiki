@@ -55,9 +55,9 @@ Since S3 does not have any limits, this applies only to the EBS drives of the he
 * 34K	usage_report.txt
 * 3.4T	users
 
-So it's a total of ~4.1TB which will cost $430/month on EBS ($86 on S3).  Simply put we cannot afford $430/month (and growing) as a regular charge.  We can see however that 80% of it is actually in the "users" directories so this probably corresponds to uploaded files.  There is probably some room to be saved as well in the taskLib (drop old versions of modules on the AWS version) and jobResults (640 GB = $67/month).
+So it's a total of ~4.1TB which will cost $430/month on EBS ($86 on S3).  Simply put we cannot afford $430/month (and growing) as a regular charge.  We can see however that 80% of it is actually in the "users" directories so this probably corresponds to uploaded files.  There is probably some room to be saved as well in the taskLib (drop old versions of modules on the AWS version) and jobResults (640 GB = $67/month).  Over 30 people have 20+ GB in their user directories, a few with over 100 GB, so we could crack down on people using this for long term storage.
 
-At the moment (4/2018), the gp-beta-ami only has 200GB of storage.
+At the moment (4/2018), the gp-beta-ami only has 200GB of storage.  
 
 
 
