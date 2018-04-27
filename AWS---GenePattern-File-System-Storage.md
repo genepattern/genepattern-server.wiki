@@ -43,17 +43,17 @@ After this all new compute nodes will use the new image, which has the new large
 
 Since S3 does not have any limits, this applies only to the EBS drives of the head node and compute nodes.  As of this writing (4/27/2018) here is what GP Prod looks like
 
-bash:vgpprod01:/xchip/gpprod/servers/genepattern 118 $ du -sh *           
-2.5K	attachments
-349K	bin
-20G	gp
-1.2G	installer
-640G	jobResults
-326G	taskLib
-46G	temp
-2.5K	tmp
-34K	usage_report.txt
-3.4T	users
+* bash:vgpprod01:/xchip/gpprod/servers/genepattern 118 $ du -sh *           
+* 2.5K	attachments
+* 349K	bin
+* 20G	gp
+* 1.2G	installer
+* 640G	jobResults
+* 326G	taskLib
+* 46G	temp
+* 2.5K	tmp
+* 34K	usage_report.txt
+* 3.4T	users
 
 
 
