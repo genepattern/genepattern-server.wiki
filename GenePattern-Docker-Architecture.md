@@ -17,6 +17,7 @@ Finally, another aspect that will be referenced below is that in the current Gen
 * **Docker** - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
 * **Library** - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
 * **Singularity** - A Container system that runs Docker containers in a secure way.
+
 [Need a little more to get started with Docker - We found this page is quite useful.](https://vsupalov.com/6-docker-basics/)
 
 ## An optimization
@@ -36,8 +37,6 @@ We want to support the following deployment architectures;
 4. (stretch goal) GenePattern modules called directly from a GPNB (no GenePattern server)
 
 Each of these goals requires some variation in how the container is launched (docker, singularity, AWS Batch) and how the files are provisioned to the container.
-
-In addition we would like, if possible, to allow the use of third-party (ie module author) containers that do not have to be customized for use with GenePattern.  This is fairly simple for the architectures 1,2,4 but is more problematical for #3 (AWS Batch).
 
 ## Common functionality - Different Implementations
 For the containerized modules to be able to run there are a few things they must do, but must do differently on each deployment architecture.  Implications for these varied implementations will be discussed below
