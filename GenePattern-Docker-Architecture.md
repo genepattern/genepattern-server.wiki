@@ -17,6 +17,7 @@ Finally, another aspect that will be referenced below is that in the current Gen
 * **Docker** - The best-known container system.  Sometimes used in place of the generic container system name (like we commonly say Kleenex instead of tissue).  It has a flaw in that the process that runs containers does so as root, and thus a maliciously crafted container may be able to get root access to the system running the container.
 * **Library** - Two possible meanings.  In the context of a container or OS, it means a low-level compiled DLL or its equivalent that makes system level features available to anything running on the container or OS. In the context of a module it may mean the same thing, or it might refer to a collection of programming-language specific software such as an R or Python module.
 * **Singularity** - A Container system that runs Docker containers in a secure way.
+[Need a little more to get started with Docker - We found this page is quite useful.](https://vsupalov.com/6-docker-basics/)
 
 ## An optimization
 
