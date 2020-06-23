@@ -91,7 +91,7 @@ The current names are "small-30gb-base-6" and "large-elastic-genepattern-6" henc
 The persistent CE has min/desired/max vCPU of 2/4/6.
 The elastic CE has  min/desired/max vCPU of 0/0/256.
 
-The way it should work is that jobs initially go to the persistent queue.  If it's node is busy it then starts up to 2 more and then overflows to the elastic CE as more jobs come in. 
+The way it should work is that jobs initially go to the persistent queue.  If its node is busy it then starts up to 2 more and then overflows to the elastic CE as more jobs come in. 
 
 Originally persistent was set as min/desired/max of 2/2/2 but this had the undesirable side effect that the as the node aged, eventually docker overflowed the hard drive and it would be unable to run further jobs.  Since the jobs failed instantly they never overflowed to the elastic CE since there was only ever 1 (briefly) running. To fix this we would manually kill the compute node and the new one would usually be fine for a week or two. and then it would repeat.
 
