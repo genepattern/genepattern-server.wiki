@@ -38,14 +38,13 @@ Also copy the wrapper scripts for the same version to <GenePattern Home>/resourc
 
 ### Set properties in custom_config.yaml
 
->    direct_external_upload_trigger_size:  1
->    "aws-s3-root": "s3://moduleiotest/gp-dev-ami"
->    aws-batch-script-dir: "/opt/gpbeta/gp_home/resources/wrapper_scripts/aws_batch/"
->
->    upload.aws.s3.presigning.script: "presignUpload.sh"
->    download.aws.s3.presigning.script: "presignDownload.sh"
->    download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileDownloader" 
-    
+*     direct_external_upload_trigger_size:  1
+*     "aws-s3-root": "s3://moduleiotest/gp-dev-ami"
+*     aws-batch-script-dir: "/opt/gpbeta/gp_home/resources/wrapper_scripts/aws_batch/"
+*     upload.aws.s3.presigning.script: "presignUpload.sh"
+*     download.aws.s3.presigning.script: "presignDownload.sh"
+*     download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileDownloader" 
+   
 The details of these properties are discussed below.
 
 ## Configuration Properties
