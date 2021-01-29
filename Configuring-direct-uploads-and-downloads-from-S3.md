@@ -44,6 +44,7 @@ Also copy the wrapper scripts for the same version to <GenePattern Home>/resourc
 * completeUpload.sh
 * init-aws-cli-env.sh (this one is needed for any AWS batch use)
 
+While its not in a separate script (was too simple to need that) the S3 direct downloads will also call "aws s3 presign <bucket><path>" to generate presigned download URLs.
 
 ### Set properties in custom_config.yaml
 
