@@ -23,11 +23,15 @@ The remainder of this doc explains the limitations and configuration requirement
 ### Enable CORS on S3 bucket
 You must enable CORS on the S3 bucket used for this purpose (https://docs.aws.amazon.com/AmazonS3/latest/user-guide/add-cors-configuration.html).
 This is because the request will be originating as a beta.genepattern.org URL (or some other GP server URL and not as an S3 URL).
+https://aws.amazon.com/premiumsupport/knowledge-center/ec2-linux-python3-boto3/
 
 ### Install python boto3 package on GP head node
 The scripts that make calls to generate presigned URLs for S3 resources are partly implemented in bash scripts (where simple) and partially in python scripts (for the multipart uploads where JSON manipulation is required since this is easier in python).
 
-On a related note the */resources/wrapper_scripts/aws_batch/init-aws-cli-env.sh. needs to be setup properly to ensure that the AWS CLI is available, the correct credentials are default (unless on an AWS node with a IAM role delegated to it) and that the python with boto3 is the first python on the path (e.g. by sourcing a conda env if needed).
+https://aws.amazon.com/premiumsupport/knowledge-center/ec2-linux-python3-boto3/
+
+
+On a related note the */resources/wrapper_scripts/aws_batch/init-aws-cli-env.sh. needs to be setup properly to ensure that the AWS CLI is available, the correct credentials are default (unless on an AWS node with a IAM role delegated to it) and that the python with boto3 is the first python on the path (e.g. by sourcing a conda env if needed). (on beta it uses "source /home/gpserver/genepattern_py_venv/env/bin/activate")
 
 ### Copy the gp-awsbatch-0.4.5-snapshot.16.jar (or later) jar
 The implementation is first available in the gp-jobrunner-awsbatch codebase with the snapshot.16 release.  Later versions are assumed to also have the updates necessary.
