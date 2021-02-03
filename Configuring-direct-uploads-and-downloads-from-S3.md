@@ -96,4 +96,6 @@ and will return the JSON object from the AWS create-multipart-upload command wit
 
 This defines the class that will handle doing the download.  If it is not set then the old (direct) download servlet will still do the work.  If it is set the HTTPurlConnection to the GP server is sent to this class instead.  For the class here (AWSS3ExternalFileDownloader) it will generate a presigned URL to S3 and then do a redirect (301) to the new URL.
 
+When a job completes, the AWSBatchJobRunner class, instead of sync'ing the files from S3 to the local drive, will instead write a file called ".non.retrieved.output.files.json" which GenePatternAnalysisTask will read and use to create the database records for the output files.
+
 *NOTE* An important thing to be aware of is that when the redirect happens, the presigned AWS URL has all the necessary authentication included in query parameters.  Some HTTP clients (Python's urllib and the java Apache classes) will include the GenePattern basic auth token for this call (which will generate a 400 error on S3 saying to use only a single authentication method). Other clients (any web browser, Java's native URLConnection class) do not pass the basic auth header on to S3 and do not experience this problem.
