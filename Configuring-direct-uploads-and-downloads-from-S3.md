@@ -11,12 +11,14 @@ This makes the head node shuffle the data twice inbound plus another 1-2 times o
 
 To address this, we have added the ability to allow the GP client upload and download files directly from AWS S3 using presigned URLs.  In this way the GP head node can be removed from the data flow path (helping performance) and up/down loads can use the AWS S3 machines which have much more bandwidth (also helping performance) with the added benefit of reducing the size of the local disk required for the head node (saving $$).
 
+In addition, we modified the AWSBatchJobRunner (and GenePatternAnalysisTask) such that when a server is configured for S3 direct uploads and downloads, it also changes the handling of URLs passed to file parameters.  Normally the GenePattern head node downloads the URL to a file and then passes all file parameters in the same way (nfs or S3). In the new setup, the head node does not download the file, and the AWSBatchJobRunner replaces the script to pull a file from S3 to one that will use wget to retrieve the URL.  The upshot is that the compute node (and not the head node) now downloads the URL, and the S3 shuffle of the resulting file to/from S3 is eliminated on both the head and compute nodes.
+
 The remainder of this doc explains the limitations and configuration requirements to enable this feature on a GenePattern server.
 
 ## Limitations
 * the GenePattern server needs to be using S3 to share data to compute nodes
 * file uploads go direct to S3 only through the files pane and drop target on the GP home page
-> > Inputs uploaded to file parameters on the run page still use the old mechanism (for now)
+> > Inputs uploaded to file parameters on the run page still use the old mechanism (for now) as does the python client
 
 ## Configuration
 
@@ -33,10 +35,10 @@ https://aws.amazon.com/premiumsupport/knowledge-center/ec2-linux-python3-boto3/
 
 On a related note the */resources/wrapper_scripts/aws_batch/init-aws-cli-env.sh. needs to be setup properly to ensure that the AWS CLI is available, the correct credentials are default (unless on an AWS node with a IAM role delegated to it) and that the python with boto3 is the first python on the path (e.g. by sourcing a conda env if needed). (on beta it uses "source /home/gpserver/genepattern_py_venv/env/bin/activate")
 
-### Copy the gp-awsbatch-0.4.5-snapshot.17.jar (or later) jar
-The implementation is first available in the gp-jobrunner-awsbatch codebase with the snapshot.16 release.  Later versions are assumed to also have the updates necessary.
+### Copy the gp-awsbatch-0.4.5-snapshot.29.jar (or later) jar
+The implementation is first available in the gp-jobrunner-awsbatch codebase with the snapshot.16 release (S3 up/down) or the snapshot.29 release (URL parameter handling).  Later versions are assumed to also have the updates necessary.
 
-Ensure that gp-awsbatch-0.4.5-snapshot.17.jar is in <GenePattern Home>/Tomcat/webapps/gp/WEB-INF/lib and that older versions of the jar file are removed or have their extensions changed from ".jar" to prevent classpath oddities.
+Ensure that gp-awsbatch-0.4.5-snapshot.29.jar is in <GenePattern Home>/Tomcat/webapps/gp/WEB-INF/lib and that older versions of the jar file are removed or have their extensions changed from ".jar" to prevent classpath oddities.
 
 Also copy the wrapper scripts for the same version to <GenePattern Home>/resources/wrapper_scripts/aws_batch.  The scripts can be copied from beta or git at https://github.com/genepattern/genepattern-server/tree/develop/gp-jobrunner-awsbatch/src/main/scripts.  The scripts that must be present for this are
 * presignUpload.sh
@@ -44,7 +46,7 @@ Also copy the wrapper scripts for the same version to <GenePattern Home>/resourc
 * completeUpload.sh
 * init-aws-cli-env.sh (this one is needed for any AWS batch use)
 
-While its not in a separate script (was too simple to need that) the S3 direct downloads will also call "aws s3 presign <bucket><path>" to generate presigned download URLs.
+While its not in a separate script (was too simple to need that) the S3 direct downloads will also call "aws s3 presign <bucket><path>" to generate pre-signed download URLs.
 
 ### Set properties in custom_config.yaml
 
@@ -52,7 +54,12 @@ While its not in a separate script (was too simple to need that) the S3 direct d
 *     "aws-s3-root": "s3://moduleiotest/gp-dev-ami"
 *     aws-batch-script-dir: "/opt/gpbeta/gp_home/resources/wrapper_scripts/aws_batch/"
 *     upload.aws.s3.presigning.script: "presignUpload.sh"
-*     download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileDownloader" 
+*     external.file.manager.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
+
+The following 2 properties are also needed but are redundant and will be eliminated in a future release.
+*     upload.aws.s3.bucket: moduleiotest
+*     download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
+
    
 The details of these properties are discussed below.
 
@@ -71,9 +78,9 @@ The path (on the headnode) to the directory holding the scripts.  This value was
 
 Units:  bytes
 
-Files dropped on the drop target, smaller than this size use the old multi-part upload system (based on ResumableJS).  To Only use the old system set this to -1.  To upload all files using S3, make this 1 or greater.
+Files dropped on the drop target, smaller than this size use the old multi-part upload system (based on ResumableJS).  To Only use the old system set this to -1.  To upload all files using S3, make this 0 or 1.  To only direct upload large files enter a large number.
 
-For the first implementation you must enter an int (i.e. it will not work saying "10 MB" you must have "10485760" as the value
+For the first implementation you must enter an int (i.e. it will not work saying "10 MB" you must have "10485760" as the value)
 
 ### upload.aws.s3.presigning.script: "presignUpload.sh"
 
@@ -92,10 +99,26 @@ and will return the JSON object from the AWS create-multipart-upload command wit
 ## Download specific Configuration Properties
 
 
-### download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileDownloader" 
+### external.file.manager.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
 
-This defines the class that will handle doing the download.  If it is not set then the old (direct) download servlet will still do the work.  If it is set the HTTPurlConnection to the GP server is sent to this class instead.  For the class here (AWSS3ExternalFileDownloader) it will generate a presigned URL to S3 and then do a redirect (301) to the new URL.
+Previously this used the key 
+     download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
+which is now obsolete but still necessary until the next release (after JobRunner v29 and GenePattern server b322)
+
+This defines the class that will handle doing the downloads, uploads and URL retrievals.  If it is not set then the old (direct) download servlet will still do the work.  If it is set the HTTPUrlConnection to the GP server is sent to this class instead.  For the class here (AWSS3ExternalFileManager) it will generate a presigned URL to S3 and then do a redirect (301) to the new URL.
 
 When a job completes, the AWSBatchJobRunner class, instead of sync'ing the files from S3 to the local drive, will instead write a file called ".non.retrieved.output.files.json" which GenePatternAnalysisTask will read and use to create the database records for the output files.
 
 *NOTE* An important thing to be aware of is that when the redirect happens, the presigned AWS URL has all the necessary authentication included in query parameters.  Some HTTP clients (Python's urllib and the java Apache classes) will include the GenePattern basic auth token for this call (which will generate a 400 error on S3 saying to use only a single authentication method). Other clients (any web browser, Java's native URLConnection class) do not pass the basic auth header on to S3 and do not experience this problem.
+
+### upload.aws.s3.bucket: moduleiotest
+
+Obsolete but still necessary property until the next release (after JobRunner v29 and GenePattern server b322).  This value is now extracted from the "aws-s3-root" property but in the current (March 2,2021) release it is still referenced in the AWSBatchJobRunner and other classes.
+It provided an S3 bucket name.
+
+### upload.aws.s3.bucket.root: newbeta
+
+Obsolete but still necessary property until the next release (after JobRunner v29 and GenePattern server b322).  This value is now extracted from the "aws-s3-root" property but in the current (March 2,2021) release it is still referenced in the AWSBatchJobRunner and other classes.
+It provided a root directory within the bucket defined at "upload.aws.s3.bucket"
+
+
