@@ -18,7 +18,7 @@ The remainder of this doc explains the limitations and configuration requirement
 ## Limitations
 * the GenePattern server needs to be using S3 to share data to compute nodes
 * file uploads go direct to S3 only through the files pane and drop target on the GP home page
-> > Inputs uploaded to file parameters on the run page still use the old mechanism (for now) as does the python client
+> > Inputs uploaded to file parameters from the python client still uses the old mechanism (for now) 
 
 ## Configuration
 
@@ -55,11 +55,6 @@ While its not in a separate script (was too simple to need that) the S3 direct d
 *     aws-batch-script-dir: "/opt/gpbeta/gp_home/resources/wrapper_scripts/aws_batch/"
 *     upload.aws.s3.presigning.script: "presignUpload.sh"
 *     external.file.manager.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
-
-The following 2 properties are also needed but are redundant and will be eliminated in a future release.
-*     upload.aws.s3.bucket: moduleiotest
-*     download.aws.s3.downloader.class: "org.genepattern.server.executor.awsbatch.AWSS3ExternalFileManager" 
-
    
 The details of these properties are discussed below.
 
@@ -111,14 +106,5 @@ When a job completes, the AWSBatchJobRunner class, instead of sync'ing the files
 
 *NOTE* An important thing to be aware of is that when the redirect happens, the presigned AWS URL has all the necessary authentication included in query parameters.  Some HTTP clients (Python's urllib and the java Apache classes) will include the GenePattern basic auth token for this call (which will generate a 400 error on S3 saying to use only a single authentication method). Other clients (any web browser, Java's native URLConnection class) do not pass the basic auth header on to S3 and do not experience this problem.
 
-### upload.aws.s3.bucket: moduleiotest
-
-Obsolete but still necessary property until the next release (after JobRunner v29 and GenePattern server b322).  This value is now extracted from the "aws-s3-root" property but in the current (March 2,2021) release it is still referenced in the AWSBatchJobRunner and other classes.
-It provided an S3 bucket name.
-
-### upload.aws.s3.bucket.root: newbeta
-
-Obsolete but still necessary property until the next release (after JobRunner v29 and GenePattern server b322).  This value is now extracted from the "aws-s3-root" property but in the current (March 2,2021) release it is still referenced in the AWSBatchJobRunner and other classes.
-It provided a root directory within the bucket defined at "upload.aws.s3.bucket"
 
 
