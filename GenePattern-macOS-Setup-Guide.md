@@ -1,6 +1,6 @@
 # GenePattern macOS Setup Guide
 
-The GenePattern team recommends using the (https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container)[docker installation on modern Macs]. However if you wish to continue using the  This guide helps get the GenePattern mac app working for MacOS Sonoma and later builds.  
+The GenePattern team recommends using the [Docker installation](https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container). However if you wish to continue using the  This guide helps get the GenePattern mac app working for MacOS Sonoma and later builds.  
 
 ## Prerequisites
 
