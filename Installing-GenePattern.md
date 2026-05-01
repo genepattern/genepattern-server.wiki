@@ -1,5 +1,7 @@
 **NOTE** Our registration management is and will remain offline . You can work around the need to register the server by adding this line to your genepattern.properties file and restarting the server. 
+
 `registeredServer=true` 
+
 The registration site no longer exists and failure to register otherwise prevents GenePattern from starting.
 
 
