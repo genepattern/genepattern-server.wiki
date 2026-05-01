@@ -1,4 +1,4 @@
-**NOTE** Our registration management is and will remain offline . You can work around the need to register the server by adding this line to your genepattern.properties file and restarting the server. 
+**NOTE** Our registration management is and will remain offline . You can work around the need to register the server by adding this line to your $GENEPATTERN_HOME/resources/genepattern.properties file and restarting the server. 
 
 `registeredServer=true` 
 
