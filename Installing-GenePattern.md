@@ -4,7 +4,7 @@ The registration site no longer exists and failure to register otherwise prevent
 
 
 ## Installing and upgrading GenePattern via Docker
-This is now the recommended method for a local GenePattern installation. [Please see our page for docker installation instructions](https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container)
+This is now the recommended method for a local GenePattern installation. [Please see our page for docker installation instructions](https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container).
 
 
 ## Linux Install
@@ -12,4 +12,4 @@ This is now the recommended method for a local GenePattern installation. [Plea
 Java 8 or 9 is required. Note that GenePattern will not run if Java 11 or later is installed.
 
 Download the 'GPserver.bin' file. Then run the installer in headless mode.
-Instructions can be found in ['/gp_home/resources/installer_example.properties'](https://github.com/genepattern/genepattern-server/blob/develop/resources/installer_example.properties)
+To override defaults create an installer properties file. Instructions on how to customize this file can be found in comments at the top of this example ['/gp_home/resources/installer_example.properties'](https://github.com/genepattern/genepattern-server/blob/develop/resources/installer_example.properties)
