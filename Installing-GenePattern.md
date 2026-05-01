@@ -11,5 +11,5 @@ This is now the recommended method for a local GenePattern installation. [Plea
 
 Java 8 or 9 is required. Note that GenePattern will not run if Java 11 or later is installed.
 
-Download the 'GPserver.bin' file. Then run the installer in headless mode.
+Download the 'GPserver.bin' file from [the server releases page](https://github.com/genepattern/genepattern-server/releases). Then run the installer in headless mode.
 To override defaults create an installer properties file. Instructions on how to customize this file can be found in comments at the top of this example ['/gp_home/resources/installer_example.properties'](https://github.com/genepattern/genepattern-server/blob/develop/resources/installer_example.properties)
