@@ -4,7 +4,7 @@ The registration site no longer exists and failure to register otherwise prevent
 
 
 ## Installing and upgrading GenePattern via Docker
-This is now the recommended method for a local GenePattern installation. [Please see our wiki for installation instructions](https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container)
+This is now the recommended method for a local GenePattern installation. [Please see our page for docker installation instructions](https://github.com/genepattern/genepattern-server/wiki/Running-GenePattern-in-a-Docker-Container)
 
 
 ## Linux Install
